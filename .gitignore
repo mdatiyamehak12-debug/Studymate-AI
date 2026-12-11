@@ -1,6 +1,15 @@
 # Environment & Secrets
 .env
+.env.*
+!.env.example
 storage/.secret_key
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+.next/
+*.log
 
 # Runtime Data & Uploads (use persistent volume in production)
 storage/
