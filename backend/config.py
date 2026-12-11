@@ -9,13 +9,17 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-STORAGE_DIR = Path(os.getenv("STUDYMATE_STORAGE_DIR", str(BASE_DIR / "storage")))
+IS_SERVERLESS = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+_DEFAULT_STORAGE = Path("/tmp/studymate_storage") if IS_SERVERLESS else (BASE_DIR / "storage")
+
+STORAGE_DIR = Path(os.getenv("STUDYMATE_STORAGE_DIR", str(_DEFAULT_STORAGE)))
 UPLOADS_DIR = STORAGE_DIR / "uploads"
 WALLPAPERS_DIR = STORAGE_DIR / "wallpapers"
 AUDIO_DIR = STORAGE_DIR / "audio"
 VISION_DIR = STORAGE_DIR / "vision"
 DB_PATH = Path(os.getenv("STUDYMATE_DB_PATH", str(STORAGE_DIR / "studymate.db")))
 
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 for _d in (STORAGE_DIR, UPLOADS_DIR, WALLPAPERS_DIR, AUDIO_DIR, VISION_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 

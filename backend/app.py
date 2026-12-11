@@ -21,7 +21,8 @@ from backend.routes.tutor_routes import tutor_routes
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 STATIC_DIR = FRONTEND_DIR / "static"
-STATIC_DIR.mkdir(parents=True, exist_ok=True)
+if not STATIC_DIR.exists():
+    STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 
 async def health_check(_request: Request) -> JSONResponse:

@@ -1,0 +1,14 @@
+.git/
+.env
+.env.*
+!.env.example
+storage/
+tests/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+Dockerfile
+render.yaml
+*.db
+*.db-shm
+*.db-wal

@@ -2,17 +2,68 @@
 
 from __future__ import annotations
 
-import json
+from collections import Counter
+import math
 import re
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 from pypdf import PdfReader
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 from backend.database import now_iso
+
+_STOP_WORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "he",
+    "in", "is", "it", "its", "of", "on", "or", "that", "the", "to", "was", "were",
+    "will", "with", "this", "these", "those", "which", "who", "whom", "what", "when",
+    "where", "why", "how", "can", "could", "should", "would", "may", "might", "into",
+})
+
+
+def _tokenize(text: str) -> list[str]:
+    return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in _STOP_WORDS and len(t) > 1]
+
+
+def _tfidf_cosine_scores(docs: list[str], query: str) -> list[float]:
+    """Lightweight pure-Python TF-IDF cosine similarity for serverless environments."""
+    q_tokens = _tokenize(query)
+    if not q_tokens:
+        q_raw = re.findall(r"\w+", query.lower())
+        return [sum(1 for t in q_raw if t in d.lower()) / max(len(q_raw), 1) for d in docs]
+
+    doc_tokens = [_tokenize(d) for d in docs]
+    all_docs = doc_tokens + [q_tokens]
+    n_docs = len(all_docs)
+
+    df: Counter[str] = Counter()
+    for tokens in all_docs:
+        for term in set(tokens):
+            df[term] += 1
+
+    def vec(tokens: list[str]) -> tuple[dict[str, float], float]:
+        tf = Counter(tokens)
+        v: dict[str, float] = {}
+        norm_sq = 0.0
+        for term, count in tf.items():
+            idf = math.log((1 + n_docs) / (1 + df[term])) + 1.0
+            w = (1.0 + math.log(count)) * idf
+            v[term] = w
+            norm_sq += w * w
+        return v, math.sqrt(norm_sq)
+
+    q_vec, q_norm = vec(q_tokens)
+    if q_norm == 0.0:
+        return [0.0] * len(docs)
+
+    scores: list[float] = []
+    for tokens in doc_tokens:
+        d_vec, d_norm = vec(tokens)
+        if d_norm == 0.0:
+            scores.append(0.0)
+            continue
+        dot = sum(w * d_vec.get(term, 0.0) for term, w in q_vec.items())
+        scores.append(dot / (q_norm * d_norm))
+    return scores
 
 
 def extract_pdf_pages(file_path: Path) -> tuple[int, list[dict[str, Any]]]:
@@ -169,23 +220,12 @@ def retrieve_relevant_chunks(
             for r in rows[:top_k]
         ]
 
-    try:
-        vectorizer = TfidfVectorizer(stop_words="english", max_features=8000)
-        matrix = vectorizer.fit_transform(docs + [query])
-        sims = cosine_similarity(matrix[-1], matrix[:-1]).flatten()
-    except ValueError:
-        # Fallback if all tokens are stop words
-        q_terms = {t.lower() for t in re.findall(r"\w+", query)}
-        sims = np.array([
-            sum(1 for t in q_terms if t in d.lower()) / max(len(q_terms), 1)
-            for d in docs
-        ])
-
-    ranked_indices = np.argsort(sims)[::-1][:top_k]
+    sims = _tfidf_cosine_scores(docs, query)
+    ranked_indices = sorted(range(len(sims)), key=lambda i: sims[i], reverse=True)[:top_k]
     results: list[dict[str, Any]] = []
     for idx in ranked_indices:
         score = float(sims[idx])
-        r = rows[int(idx)]
+        r = rows[idx]
         if score <= 0.01 and len(results) >= 2:
             continue
         results.append({
