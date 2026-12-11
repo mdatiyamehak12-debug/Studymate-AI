@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMate AI — Your entire study world, organized in one place.</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/themes.css" />
+</head>
+<body data-theme="midnight-dark">
+  <div id="wallpaper-layer" class="wallpaper-layer"></div>
+  <div class="wallpaper-scrim"></div>
+
+  <!-- Auth / Landing Screen -->
+  <div id="auth-screen"></div>
+
+  <!-- Authenticated App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SM</div>
+        <div class="brand-text">
+          <h1>StudyMate AI</h1>
+          <p>Your entire study world</p>
+        </div>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn btn-sm mobile-menu-btn" type="button">☰</button>
+          <div>
+            <div id="page-title" style="font-weight: 700; font-size: 16px;">Dashboard</div>
+            <div id="page-subtitle" class="muted" style="font-size: 11.5px;">Welcome back</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="topbar-ai-pill" class="pill">Checking AI...</span>
+          <span id="topbar-streak-pill" class="pill">🔥 0d Streak</span>
+          <span id="topbar-xp-pill" class="pill">⚡ 0 XP</span>
+          <button id="open-tutor-drawer-btn" class="btn btn-primary btn-sm" type="button">🎓 AI Tutor</button>
+          <button id="logout-btn" class="btn btn-sm" type="button">Logout</button>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace"></main>
+    </div>
+  </div>
+
+  <!-- Global AI Tutor Quick Drawer -->
+  <div id="tutor-drawer" class="tutor-drawer hidden"></div>
+
+  <!-- Modal Root -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
+

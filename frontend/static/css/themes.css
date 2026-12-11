@@ -1,0 +1,163 @@
+/* StudyVerse — 10 Original Franchise-Inspired & Aesthetic Themes */
+
+/* 1. Midnight Dark (Default) */
+body[data-theme="midnight-dark"] {
+  --bg-primary: #090d16;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.78);
+  --bg-card-solid: #111827;
+  --accent: #6366f1;
+  --accent-2: #06b6d4;
+  --accent-glow: rgba(99, 102, 241, 0.35);
+  --theme-bg-gradient: radial-gradient(circle at 18% 18%, rgba(99, 102, 241, 0.2), transparent 45%), radial-gradient(circle at 82% 80%, rgba(6, 182, 212, 0.15), transparent 45%), #090d16;
+}
+
+/* 2. Harry Potter-inspired Magical Library */
+body[data-theme="hogwarts-library"] {
+  --bg-primary: #140f0b;
+  --bg-secondary: #1f1711;
+  --bg-card: rgba(34, 24, 18, 0.84);
+  --bg-card-solid: #1f1610;
+  --border-color: rgba(212, 175, 55, 0.25);
+  --text-primary: #fef3c7;
+  --text-secondary: #d6b88d;
+  --accent: #d97706;
+  --accent-2: #991b1b;
+  --accent-glow: rgba(217, 119, 6, 0.4);
+  --theme-bg-gradient: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.22), transparent 42%), radial-gradient(circle at 80% 85%, rgba(153, 27, 27, 0.25), transparent 48%), linear-gradient(160deg, #120c08, #1d140e);
+}
+
+/* 3. Marvel-inspired Superhero */
+body[data-theme="superhero-stark"] {
+  --bg-primary: #0b1120;
+  --bg-secondary: #161f33;
+  --bg-card: rgba(20, 28, 48, 0.82);
+  --bg-card-solid: #141d31;
+  --border-color: rgba(239, 68, 68, 0.28);
+  --accent: #dc2626;
+  --accent-2: #f59e0b;
+  --accent-glow: rgba(220, 38, 38, 0.42);
+  --theme-bg-gradient: radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.18), transparent 40%), radial-gradient(circle at 15% 80%, rgba(220, 38, 38, 0.22), transparent 45%), #090f1d;
+}
+
+/* 4. Avengers Doomsday-inspired Futuristic */
+body[data-theme="doomsday-futuristic"] {
+  --bg-primary: #04110f;
+  --bg-secondary: #0a1f1b;
+  --bg-card: rgba(10, 30, 26, 0.8);
+  --bg-card-solid: #091d19;
+  --border-color: rgba(52, 211, 153, 0.26);
+  --text-primary: #ecfdf5;
+  --text-secondary: #99d5c9;
+  --accent: #10b981;
+  --accent-2: #22d3ee;
+  --accent-glow: rgba(16, 185, 129, 0.4);
+  --theme-bg-gradient: radial-gradient(circle at 50% 10%, rgba(16, 185, 129, 0.24), transparent 50%), radial-gradient(circle at 80% 85%, rgba(34, 211, 238, 0.16), transparent 40%), #040d0b;
+}
+
+/* 5. Dark Academia */
+body[data-theme="dark-academia"] {
+  --bg-primary: #171412;
+  --bg-secondary: #221d19;
+  --bg-card: rgba(34, 29, 25, 0.85);
+  --bg-card-solid: #211c18;
+  --border-color: rgba(180, 155, 115, 0.22);
+  --text-primary: #f5efe6;
+  --text-secondary: #bfa98e;
+  --accent: #a16207;
+  --accent-2: #4d7c0f;
+  --accent-glow: rgba(161, 98, 7, 0.35);
+  --theme-bg-gradient: radial-gradient(circle at 30% 20%, rgba(161, 98, 7, 0.18), transparent 48%), #14110f;
+}
+
+/* 6. Pinterest Aesthetic */
+body[data-theme="pinterest-aesthetic"] {
+  --bg-primary: #faf5f0;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-solid: #ffffff;
+  --bg-elevated: rgba(244, 236, 228, 0.85);
+  --border-color: rgba(180, 140, 120, 0.22);
+  --text-primary: #2d221e;
+  --text-secondary: #78645c;
+  --accent: #e11d48;
+  --accent-2: #d97706;
+  --accent-glow: rgba(225, 29, 72, 0.22);
+  --theme-bg-gradient: radial-gradient(circle at 15% 20%, rgba(251, 207, 232, 0.45), transparent 45%), radial-gradient(circle at 85% 80%, rgba(253, 230, 138, 0.45), transparent 45%), #faf5f0;
+}
+
+/* 7. Minimal Lavender */
+body[data-theme="minimal-lavender"] {
+  --bg-primary: #f5f3ff;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.84);
+  --bg-card-solid: #ffffff;
+  --bg-elevated: rgba(237, 233, 254, 0.8);
+  --border-color: rgba(139, 92, 246, 0.2);
+  --text-primary: #1e1b4b;
+  --text-secondary: #6d28d9;
+  --accent: #7c3aed;
+  --accent-2: #a855f7;
+  --accent-glow: rgba(124, 58, 237, 0.24);
+  --theme-bg-gradient: radial-gradient(circle at 20% 20%, rgba(196, 181, 253, 0.5), transparent 50%), #f5f3ff;
+}
+
+/* 8. Coquette Pink */
+body[data-theme="coquette-pink"] {
+  --bg-primary: #fff1f5;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.86);
+  --bg-card-solid: #ffffff;
+  --bg-elevated: rgba(252, 231, 243, 0.82);
+  --border-color: rgba(244, 114, 182, 0.25);
+  --text-primary: #4a1530;
+  --text-secondary: #9d174d;
+  --accent: #ec4899;
+  --accent-2: #f472b6;
+  --accent-glow: rgba(236, 72, 153, 0.25);
+  --theme-bg-gradient: radial-gradient(circle at 25% 15%, rgba(251, 207, 232, 0.65), transparent 48%), radial-gradient(circle at 80% 80%, rgba(254, 205, 211, 0.5), transparent 45%), #fff1f5;
+}
+
+/* 9. Ocean Blue */
+body[data-theme="ocean-blue"] {
+  --bg-primary: #061826;
+  --bg-secondary: #0c263b;
+  --bg-card: rgba(12, 38, 59, 0.8);
+  --bg-card-solid: #0c263b;
+  --border-color: rgba(56, 189, 248, 0.24);
+  --text-primary: #f0f9ff;
+  --text-secondary: #7dd3fc;
+  --accent: #0284c7;
+  --accent-2: #06b6d4;
+  --accent-glow: rgba(2, 132, 199, 0.4);
+  --theme-bg-gradient: radial-gradient(circle at 20% 15%, rgba(6, 182, 212, 0.25), transparent 45%), radial-gradient(circle at 80% 85%, rgba(37, 99, 235, 0.22), transparent 50%), #05131f;
+}
+
+/* 10. Nature Green */
+body[data-theme="nature-green"] {
+  --bg-primary: #071912;
+  --bg-secondary: #0e291d;
+  --bg-card: rgba(14, 41, 29, 0.82);
+  --bg-card-solid: #0e291d;
+  --border-color: rgba(52, 211, 153, 0.22);
+  --text-primary: #ecfdf5;
+  --text-secondary: #86efac;
+  --accent: #16a34a;
+  --accent-2: #10b981;
+  --accent-glow: rgba(22, 163, 74, 0.35);
+  --theme-bg-gradient: radial-gradient(circle at 18% 20%, rgba(34, 197, 94, 0.22), transparent 48%), #06150f;
+}
+
+/* Color mode overrides when user switches light/dark explicitly */
+body.mode-light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-solid: #ffffff;
+  --bg-elevated: rgba(241, 245, 249, 0.9);
+  --border-color: rgba(15, 23, 42, 0.12);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+}
+body.mode-light .wallpaper-scrim { background: rgba(255, 255, 255, 0.2); }
+

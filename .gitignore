@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+storage/.secret_key
+
+# Runtime Data & Uploads (use persistent volume in production)
+storage/
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
